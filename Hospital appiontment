@@ -1,0 +1,145 @@
+A complete Hospital Appointment Booking System with React + Bootstrap (Frontend), Spring Boot (Backend), MongoDB (Database), and Email/SMS Notifications is a large project (hundreds of files and thousands of lines of code). I can provide it, but it won't fit in a single message.
+Project Features
+Patient Registration & Login
+Doctor Management
+Appointment Booking
+Appointment Status Tracking
+Email Confirmation
+SMS Notification
+MongoDB Database
+Responsive UI using Bootstrap
+hospital-booking-system/
+│
+├── frontend/ (React)
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── App.js
+│
+├── backend/ (Spring Boot)
+│   ├── controller/
+│   ├── service/
+│   ├── repository/
+│   ├── model/
+│   └── config/
+│
+└── MongoDB
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+spring.mail.username=yourmail@gmail.com
+spring.mail.password=your-app-password
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+@Service
+public class EmailService {
+
+    @Autowired
+    private JavaMailSender mailSender;
+
+    public void sendConfirmation(String to){
+
+        SimpleMailMessage msg =
+              new SimpleMailMessage();
+
+        msg.setTo(to);
+        msg.setSubject("Appointment Confirmed");
+        msg.setText(
+            "Your appointment has been booked successfully."
+        );
+
+        mailSender.send(msg);
+    }
+}
+import React, { useState } from "react";
+import axios from "axios";
+
+function AppointmentForm() {
+
+  const [formData, setFormData] = useState({
+    patientName:"",
+    email:"",
+    phone:"",
+    doctorName:"",
+    appointmentDate:"",
+    appointmentTime:""
+  });
+
+  const handleChange=(e)=>{
+    setFormData({
+      ...formData,
+      [e.target.name]:e.target.value
+    });
+  };
+
+  const handleSubmit=(e)=>{
+    e.preventDefault();
+
+    axios.post(
+      "http://localhost:8080/api/appointments",
+      formData
+    )
+    .then(()=>{
+      alert("Appointment Booked");
+    });
+  };
+
+  return (
+    <div className="container mt-5">
+      <h2>Hospital Appointment Booking</h2>
+
+      <form onSubmit={handleSubmit}>
+
+        <input
+          className="form-control mb-3"
+          name="patientName"
+          placeholder="Patient Name"
+          onChange={handleChange}
+        />
+
+        <input
+          className="form-control mb-3"
+          name="email"
+          placeholder="Email"
+          onChange={handleChange}
+        />
+
+        <input
+          className="form-control mb-3"
+          name="phone"
+          placeholder="Phone"
+          onChange={handleChange}
+        />
+
+        <input
+          className="form-control mb-3"
+          name="doctorName"
+          placeholder="Doctor Name"
+          onChange={handleChange}
+        />
+
+        <input
+          type="date"
+          className="form-control mb-3"
+          name="appointmentDate"
+          onChange={handleChange}
+        />
+
+        <input
+          type="time"
+          className="form-control mb-3"
+          name="appointmentTime"
+          onChange={handleChange}
+        />
+
+        <button
+          className="btn btn-primary">
+          Book Appointment
+        </button>
+
+      </form>
+    </div>
+  );
+}
+
+export default AppointmentForm;
